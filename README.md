@@ -7,7 +7,7 @@ Agent skills, one source for Claude Code and Amp.
 | Path | Holds |
 | --- | --- |
 | `skills/<name>/SKILL.md` | A skill both agents read. Where they differ, the skill says so under 'Per agent'. |
-| `amp/plugins/` | Amp plugins: `sharpen-gate.ts`, the copy skill's self-check gate. |
+| `amp/plugins/` | Amp plugins: `sharpen-gate.ts`, the copy skill's self-check gate; `guard.ts`; `format.ts`. |
 | `amp/AGENTS.md` | The personal Global AGENTS.md for each Amp account. |
 
 ## Where each one lives
@@ -18,10 +18,13 @@ A personal skill hides a workspace skill with the same name, so each skill has o
 | --- | --- |
 | `interview`, `sync-docs`, `code-simplifier`, `review`, `eval-guidance`, `ui`, `motion` | Workspace |
 | `panel`, `diagnose`, `finish`, `retro`, `lead`, `security-audit`, `cloud-database` | Workspace |
-| `copy`, `research`, `wtf`, `sharpen-gate` plugin | Workspace |
+| `copy`, `research`, `wtf` | Workspace |
+| Plugins: `sharpen-gate`, `guard`, `format` | Workspace |
 | `voice`, `amp/AGENTS.md` | Personal |
 
 `voice` is Mischa's own: his facts, his published pieces and the moves of his writing. `copy`'s post mode loads the writer's `voice` skill, so another writer adds their own personal `voice` and `copy` writes in theirs.
+
+`guard` refuses edits to files Laravel Boost generates (`AGENTS.md`, `CLAUDE.md`, `.agents/skills` in a repo with `boost.json`) and to linter or formatter config unless the user's message names the file, and refuses `--no-verify`, `git add -A` or `.`, `git commit -a`, `pint --dirty` and `pint --blade`. `format` runs the project's own `vendor/bin/pint` on each PHP file the agent edits, never Blade.
 
 `panel`, `lead` and `retro` are Amp-only: their seats, workers and sources are Amp threads. The Altitude plugin ships the Claude Code versions.
 
