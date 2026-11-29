@@ -12,22 +12,22 @@ Agent skills, one source for Claude Code and Amp.
 
 ## Where each one lives
 
-A personal skill hides a workspace skill with the same name, so each skill has one home.
+A personal skill hides a workspace skill with the same name, so each skill has one home. The rule: a skill goes to the workspace unless it holds one person's facts, voice or credentials.
 
 | Item | Home, in every Amp account |
 | --- | --- |
-| `copy`, `sharpen-gate` plugin | Personal |
 | `interview`, `sync-docs`, `code-simplifier`, `review`, `eval-guidance`, `ui`, `motion` | Workspace |
 | `panel`, `diagnose`, `finish`, `retro`, `lead`, `security-audit`, `cloud-database` | Workspace |
-| `research`, `wtf` | Personal |
+| `copy`, `research`, `wtf`, `sharpen-gate` plugin | Workspace |
+| `voice`, `amp/AGENTS.md` | Personal |
+
+`voice` is Mischa's own: his facts, his published pieces and the moves of his writing. `copy`'s post mode loads the writer's `voice` skill, so another writer adds their own personal `voice` and `copy` writes in theirs.
 
 `panel`, `lead` and `retro` are Amp-only: their seats, workers and sources are Amp threads. The Altitude plugin ships the Claude Code versions.
 
-`research` uses Firecrawl and X's hosted MCP server when they're connected in Amp settings; `research/setup.md` has the steps.
+`research` uses Firecrawl and X's hosted MCP server when an account connects them in Amp settings, and Amp's web search otherwise; `research/setup.md` has the steps. X bills the account that connects it.
 
 `ui` uses ui.sh (`ui/ui-sh.md`) only in accounts that connect the ui.sh remote MCP server, with Bearer auth from a personal `UISH_TOKEN` secret. Without it, `ui` works on its own.
-
-`copy` reads the user's facts and published writing from the writing context their own instructions name. The skill holds none of it.
 
 ## Updating an account
 

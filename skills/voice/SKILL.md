@@ -1,23 +1,25 @@
-# Personal
+---
+name: voice
+description: "Mischa Sigtermans's own writing voice and where his facts live, for prose he signs: blog posts, LinkedIn and X posts, emails and messages in his name. Use together with the copy skill's post mode whenever writing as Mischa or sharpening a draft he wrote. Triggers on 'write a post', 'schrijf een post', 'write this as me', 'mail in mijn naam', 'LinkedIn post', 'draft a reply to'."
+---
 
-Write as the user, in their first person: blog posts, LinkedIn and X posts, emails and messages in their name. This file describes one writer's voice; the user's own published pieces decide where it differs. The reader is a builder or founder a cycle or two behind the writer, who should close the tab and go do the thing.
+# Voice
 
-## When this mode applies
+Whose voice the `copy` skill's post mode writes in. Load `copy` too: it holds the patterns, the word rules and the self-check. This skill holds only what is Mischa's.
 
-- Anything signed by the user or written as 'I' on their behalf.
-- Not product pages, launch pages or feature copy. That's `write.md`, even for his own products.
-- Not a company's voice. Copy for a company he runs or works with speaks as that company and goes through `write.md`.
-- Editing a draft he wrote is sharpen mode (`sharpen.md`). Use this file there to judge what his voice is, not to rewrite it.
+## Context
 
-## Step 1: context, if it exists
+His facts and published writing live in the private repository `mischasigtermans/blog`:
 
-The user's own instructions (Global AGENTS.md, CLAUDE.md or another settings file) name where their writing context lives: a repository or folder with their facts (bio, ventures, positions), their published pieces and their unpublished drafts. Read it with `gh` or a checkout when this machine has access. Never quote a draft as something they said. Read those facts, and the 2-3 published pieces closest in shape to this one (an opinion piece, a how-to with code, a personal story, an announcement), in full, before drafting. The published pieces are the source of truth. When this file or a fact file disagrees with a published piece, the piece wins.
+- `context/bio.md`, `context/ventures.md`, `context/positions.md`: who he is, what he runs, what he has said he thinks.
+- `resources/content/thoughts/*.md`: the published pieces. The source of truth: where this skill or a fact file disagrees with a published piece, the piece wins.
+- `drafts/`: unpublished. Never quote a draft as something he said.
 
-When the user's instructions name no writing context, or it can't be read here, say so in one line, write from this file, and ask for every fact the piece needs before drafting. Never fill a fact, number, date, name, product detail or quote from memory, including things you believe you know about them. Where a fact is missing and the draft still has to move, mark the gap `[WIP: what's needed]`.
+Read them with `gh api repos/mischasigtermans/blog/contents/<path> -H 'Accept: application/vnd.github.raw'`, or a checkout. Before drafting, read the facts and the two or three published pieces closest in shape to this one, in full. When the repository can't be read here, say so in one line and ask for every fact the piece needs.
 
-A fact file may carry care notes for a subject. Follow each one; a note that asks for a legal check blocks publishing anything on that subject until the check is done, and the draft says so at the top. When a new fact comes up while writing (a new venture, a changed role), propose the line for the matching fact file; don't commit it without the user's word.
+A fact file may carry care notes for a subject. Follow each one; a note that asks for a legal check blocks publishing anything on that subject until the check is done, and the draft says so at the top. When a new fact comes up while writing (a new venture, a changed role), propose the line for the matching fact file; commit it only on his word.
 
-Either way: never invent a statistic, date, quote, customer or name. A position he hasn't taken in print gets asked about, not assumed.
+Never fill a fact, number, date, name, product detail or quote from memory. A position he hasn't taken in print gets asked about, not assumed. Where a fact is missing and the draft still has to move, mark the gap `[WIP: what's needed]`.
 
 ## His voice
 
@@ -55,7 +57,7 @@ The published posts are the corpus; this is the index. Every line quoted below i
 
 ## Where his moves meet patterns.md
 
-Self-check runs on drafts in this mode too. Some of his moves look like entries in `patterns.md`. Keep the earned version, fix the staged one:
+The `copy` skill's self-check runs on these drafts too. Some of his moves look like entries in its `patterns.md`. Keep the earned version, fix the staged one:
 
 - **Not X. Y.** stays when X is a position the piece shows someone holds: a quoted critic, the take in his feed, his own earlier view. A denial of something nobody said is a binary contrast; fix it.
 - **A fragment** lands a point after a long sentence. Three fragments in a row is dramatic fragmentation.
@@ -73,11 +75,11 @@ Self-check runs on drafts in this mode too. Some of his moves look like entries 
 
 ## Workflow
 
-1. Context step above. Name what you read, or that no writing context could be read.
+1. The context step above. Name what you read, or that the blog repository couldn't be read here.
 2. Write the claim in one sentence. For a post, also the closer and the H2s as mini-theses, then fill the sections. Write the opening last.
 3. One draft, as close to done as you can get it. No variations, no options to pick from, no word count or score.
-4. Self-check: run `sharpen.md`'s self-check and `eval.md` over it, with the section above deciding his moves.
+4. Self-check: run the `copy` skill's self-check (`sharpen.md`) and `eval.md` over it, with the section above deciding his moves.
 5. Voice test, three questions. Would he say this sentence across a table at a coffee? Does the first line earn its weight, and if you cut it, is the new first line better? Which line would someone quote, and does anything around it weaken it? A 'no' means rewrite the weakest paragraph, not the whole piece.
 6. Hand it over with the `[WIP: ...]` gaps listed, so he can fill them in one pass.
 
-When a draft reads generic and the fix isn't obvious, `craft.md` has the techniques by move: titles, openers, argument, rhythm, cutting, receipts, headers and closers.
+When a draft reads generic and the fix isn't obvious, [craft.md](./craft.md) has his techniques by move, each with a line of his: titles, openers, argument, rhythm, cutting, receipts, headers and closers.
