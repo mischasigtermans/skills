@@ -1,6 +1,6 @@
 ---
 name: ui
-description: "Builds and refines UI against a bar: the project's own, or this skill's default. Use for new pages, sections and components, improving the UI or reviewing the frontend, picking a component, chart or state library, and craft such as shadows, radius, optical alignment, hit areas, typography and hover states. Triggers on 'build this page', 'improve the UI', 'review the frontend', 'this feels off', 'why does this look cheap', 'which library for', 'verbeter de UI'. Anything that moves belongs to the motion skill."
+description: "Builds and refines UI against a bar: the project's own, or this skill's default. Uses the ui.sh design guidelines when the user has its MCP server connected. Use for new pages, sections and components, UI ideas or variants to pick from, dark mode, making a design responsive, extracting components, improving the UI or reviewing the frontend, picking a component, chart or state library, and craft such as shadows, radius, optical alignment, hit areas, typography and hover states. Triggers on 'build this page', 'improve the UI', 'review the frontend', 'this feels off', 'why does this look cheap', 'which library for', 'use ui.sh', 'show me three hero layouts', 'give me variants to pick from', 'add dark mode', 'make this responsive', 'brand kit for', 'verbeter de UI'. Anything that moves belongs to the motion skill."
 ---
 
 # UI
@@ -18,7 +18,7 @@ Say which one you're working to. Where the bar and a craft file below disagree, 
 
 ## ui.sh
 
-For a new page, section or component, or for UI ideas to pick from, check whether ui.sh is connected: the `uidotsh_fetch` tool is available (see Per agent). When it is, load the `ui-sh` skill first; it fetches the design guidelines and brings you back here. When it isn't, carry on here without mentioning it.
+For a new page, section or component, or for UI ideas to pick from, check whether ui.sh is connected: the `uidotsh_fetch` tool is available (see Per agent). When it is, read [ui-sh.md](./ui-sh.md) first; it fetches the design guidelines, and everything below still applies. When it isn't, carry on here without mentioning it, unless the user asked for ui.sh: then say in one line that it isn't connected.
 
 ui.sh also owns dark-mode work (`add-dark-mode`, `dark-mode-image`), extracting components (`componentize`, `finalize`) and making a design responsive (`make-responsive`). Without ui.sh, the notes below cover them.
 
