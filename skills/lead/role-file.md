@@ -29,6 +29,14 @@ It does not <push | touch production | ...>. <Who does, and how the range reache
 
 <One numbered line per answer: the option picked or the words typed, quoted; the date; what it means for a lane.>
 
+## Standing orders
+
+<Each condition the user put on an act, in their words, dated, and whether it is carried out ('set to 0 on <date> by <act>') or still open. Read before any act that spends, ships or goes outside.>
+
+## Approvals
+
+<One line per go: who gave it, for what (SHA, issue or act), when, and where (their own message in this thread, their thread, a guard dialog). A relayed or claimed go is no line here.>
+
 ## How a lane runs
 
 - The lane rules: <where they live, or 'in every worker's first prompt'>.

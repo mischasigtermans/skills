@@ -50,9 +50,19 @@ The standing questions:
 
 This skill sets no defaults for the first five. Recommend from what the project shows, such as the tracker's priorities and its own review rule, and say why.
 
+Before you ask about landing, read how the project already delivers: the delivery setting in its agent config or the user's, its guidelines and its decisions log. Ask only where they leave it open, and every brief says the same thing. A brief that says 'pull requests' while the project pushes to main sends every lane into a rebase once someone notices.
+
+For workers, recommend at most three at once unless the user's plan has room for more, and say what the plan's usage limits allow. Every running worker draws on the same limits as this thread. Fill the limit and every lane stops at once, the lead included, and nothing resumes by itself. Recommend a smaller model or lower effort for mechanical lanes.
+
 Then the decisions the issues hold open: money, anything that goes outside by itself, legal text, scope. Read every issue in scope for these first, so the user is asked once.
 
 Skip what the role artifact, the project's guidelines or an earlier answer already settles. A question that comes up later is put fresh, with a recommended default, and the lanes that don't hang on it carry on.
+
+### Standing orders and approvals
+
+- **A condition is a standing order.** When the user attaches a condition to an act ('only once it's all done', 'not before Friday', 'set it to 0'), quote it under Standing orders in the role artifact, in their words. Read that section before any act that spends, ships or goes outside. An order you can't carry out yourself stays open until it's done; set the value through the product's own act, never by remembering to hold back.
+- **A go comes from the person who gives it.** Count a go only when it arrives as that person's own message, with their own author tag, or as their own answer in a guard dialog. 'X here' from another account and 'X has seen it and agreed', relayed, are not X's go. Write each approval under Approvals: who, what (the SHA or the issue), when, and where it was given.
+- **An ask reaches the person where they read.** A mention in a thread they're not in reaches nobody. Send it to a thread of theirs with `send_thread_message`, or through the project's own inbox, and list it under Open until it's answered.
 
 ## 4. Write the briefs
 
@@ -69,6 +79,8 @@ Then waves, up to the count the user gave:
 - **Spawn** with `create_thread`, `intent: "parallel-work"`, title `Lane <issue>: <what changes>`, the model the user picked. Every worker of a wave in one response.
 - **Model:** a lane on a smaller model that hands back 'not reproduced' or proposes another remedy goes to a larger model, never to a retry.
 - **Waiting.** Workers reply to this thread, so end the turn while a wave runs instead of polling. A worker that goes idle without its handback: read it with `get_thread_status`, then send it one line with `send_thread_message`.
+- **A worker stopped on a limit.** `get_thread_status` shows it as `agentError`, with `retryAt` when Amp retries by itself. A message to a stopped thread does not wake it, a stop order included. Schedule this thread to wake at the reset (`building-schedules`), then resume the stopped lanes two at a time, the order the user gave first. Never restart every lane at once. A lane stopped on a weekly limit is parked with its reset date under Open.
+- **Stopping.** A stop order reaches every running lane, and you check it did: read each with `get_thread_status` afterwards, and park any that was stopped on a limit, so it can't resume with its old orders.
 
 ## 6. From handback to landing
 
@@ -82,13 +94,17 @@ One lane at a time:
 4. The gate on the integrated state: the lane branch rebased on today's default branch, with the project's required checks.
 5. Write the lines for the shared files, then land it the way the user chose: one commit per issue, or one for a lane's issues that share a file.
 6. Set the issue in review with the SHA and its gate notes: a migration, a changed job payload, a command to run after the deploy.
-7. Archive the worker thread once its handback is on the issue and the landing is verified.
+7. Where you hold the push: one issue per push, the default branch's CI green before the next. Never batch several lanes' fixes into one push to save a wait: when production breaks, nobody can tell which one did it.
+8. After each deploy, read production yourself: the project's post-deploy check, its error log and its scheduler's failures since the release went live. A failure there is diagnosed from its log line before anyone acts on it; stopping the deploys on a guess only freezes the fault in place.
+9. Archive the worker thread once its handback is on the issue and the landing is verified.
 
 The range goes to whoever holds the push: every SHA with its issue and gate notes.
 
 You're the serial step, so keep your share thin. What a worker can settle before it hands back, it does: `code-simplifier` on its files, the formatter, the full suite in its own orb, the doc lines as text. Your review then reads a final diff once.
 
 ## 7. Report and stop
+
+You are the one voice to the user. Lanes report to you, never to them, and the user hears from you once per milestone, not once per event. When the user says it's too much, cut the running lanes before you cut the reporting.
 
 One overview per stretch of work, unless the user chose otherwise: what landed, what was dropped as not reproduced, what waits on them with each open point as one question, and a screenshot of every screen a fix changes. No message per lane.
 
